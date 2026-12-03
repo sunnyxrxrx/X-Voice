@@ -15,9 +15,9 @@ sp_type=pretrained # syllable, pretrained, if choose "pretrained", "srp_exp_name
 srp_exp_name=SpeedPredict_Multilingual
 srp_ckpt=28000
 
-cfg_schedule=square
+cfg_schedule=selective
 cfg_decay_time=0.6
-cfg_strength=2.5
+cfg_strength=3.0
 decoupled=True
 cfg_strength2=4.0 # if decouple is set False, "cfg_strength2" will be ignored
 reverse=False

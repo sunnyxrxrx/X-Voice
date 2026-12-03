@@ -32,11 +32,11 @@ load_vocoder_from_local = true
 
 target_rms = 0.1
 cross_fade_duration = 0.15
-nfe_step = 32
-cfg_strength = 2.5
+nfe_step = 16
+cfg_strength = 3.0
 layered = true
 cfg_strength2 = 4.0
-cfg_schedule = "square"
+cfg_schedule = "selective"
 cfg_decay_time = 0.6
 sway_sampling_coef = -1.0
 speed = 1.0

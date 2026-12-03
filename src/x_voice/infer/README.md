@@ -160,11 +160,11 @@ X-Voice Stage2 voice entries only need `ref_audio` and optional `gen_lang` / `sp
 | `remove_silence` | `false` | remove long silence from final wav |
 | `target_rms` | `0.1` | reference RMS normalization target |
 | `cross_fade_duration` | `0.15` | cross-fade seconds between chunks |
-| `nfe_step` | `32` | ODE sampling steps |
-| `cfg_strength` | `2.5` | first CFG strength |
+| `nfe_step` | `16` | ODE sampling steps |
+| `cfg_strength` | `3.0` | first CFG strength |
 | `layered` | `true` | enable layered CFG |
 | `cfg_strength2` | `4.0` | second CFG strength |
-| `cfg_schedule` | `square` | `square`, `cosine`, or `none` |
+| `cfg_schedule` | `selective` | `selective`, `square`, `cosine`, or `none` |
 | `cfg_decay_time` | `0.6` | CFG schedule decay time |
 | `sway_sampling_coef` | `-1.0` | sway sampling coefficient |
 | `speed` | `1.0` | speaking speed multiplier |

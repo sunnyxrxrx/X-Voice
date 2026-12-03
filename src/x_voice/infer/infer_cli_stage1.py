@@ -103,7 +103,7 @@ parser.add_argument("--nfe_step", type=int, help=f"Sampling steps, default {nfe_
 parser.add_argument("--cfg_strength", type=float, help=f"CFG strength, default {cfg_strength}.")
 parser.add_argument("--layered", action="store_true", help="Decoupled CFG.")
 parser.add_argument("--cfg_strength2", type=float, help="Secondary CFG strength for mandatory layered CFG.")
-parser.add_argument("--cfg_schedule", type=str, choices=["square", "cosine", "none"], help="CFG schedule.")
+parser.add_argument("--cfg_schedule", type=str, choices=["selective", "square", "cosine", "none"], help="CFG schedule.")
 parser.add_argument("--cfg_decay_time", type=float, default=None, help="CFG schedule decay start time.")
 parser.add_argument("--sway_sampling_coef", type=float, help=f"Sway sampling coefficient, default {sway_sampling_coef}.")
 parser.add_argument("--speed", type=float, help=f"Speed multiplier, default {speed}.")
@@ -175,8 +175,8 @@ cross_fade_duration = args.cross_fade_duration or config.get("cross_fade_duratio
 nfe_step = args.nfe_step or config.get("nfe_step", nfe_step)
 cfg_strength = args.cfg_strength or config.get("cfg_strength", cfg_strength)
 layered = args.layered or config.get("layered", layered)
-cfg_strength2 = args.cfg_strength2 if args.cfg_strength2 is not None else config.get("cfg_strength2", 0.0)
-cfg_schedule = args.cfg_schedule if args.cfg_schedule is not None else config.get("cfg_schedule", None)
+cfg_strength2 = args.cfg_strength2 if args.cfg_strength2 is not None else config.get("cfg_strength2", 4.0)
+cfg_schedule = args.cfg_schedule if args.cfg_schedule is not None else config.get("cfg_schedule", "selective")
 if cfg_schedule == "none":
     cfg_schedule = None
 cfg_decay_time = args.cfg_decay_time if args.cfg_decay_time is not None else config.get("cfg_decay_time", 0.6)
